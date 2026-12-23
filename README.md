@@ -1,4 +1,4 @@
-# SnS Slinger Burst First (SnsBurstFirst) 1.0.2
+# SnS Slinger Burst First (SnsBurstFirst) 1.0.3
 
 When you draw Sword & Shield, the slinger is switched to Slinger Burst automatically, so you no longer have to switch it by hand on every draw.
 
@@ -24,6 +24,7 @@ When you draw Sword & Shield, the slinger is switched to Slinger Burst automatic
 
 - It works as soon as it is installed. There is no key by default.
 - Turn it on or off with `Enabled`. To switch it during play, set a key in `ToggleKey` (see Settings). When you switch with the key, the draw you are in is not changed; the change takes effect from the next draw.
+- `F5` opens the settings menu: switch it on or off during play without setting a `ToggleKey`. As with the key, the change takes effect from your next draw.
 
 ## Settings
 
@@ -43,10 +44,18 @@ When you draw Sword & Shield, the slinger is switched to Slinger Burst automatic
 
 If `BurstFlagOffset` or `DrawnFlagOffset` cannot be read as a number in its range, a value is outside its range, or `BurstValue` is the same as `NormalValue`, the mod writes nothing.
 
+## Settings menu (F5)
+
+- Press `F5` in the game to open the settings menu. It is built into this mod, so there is nothing else to download.
+- The menu lists all SharpPluginLoader mods you have installed. Most mods by LoneWolfYamamoto can be switched on and off and set up there while you play.
+- With several of these mods installed, there is still only one menu.
+- The menu starts in English and can be switched to Japanese. The language also applies to the settings screens of the mods. Its key (`MenuKey`), its language and the values you change are kept in `nativePC\plugins\CSharp\ModMenuSettings\ModMenuSettings.json`. Mods with a settings screen of their own keep their settings in their own json file.
+- A value you changed in the menu is used again at the next start, even if you edit the mod's config file. To change it, use the menu again, or delete `ModMenuSettings.json` while the game is closed.
+
 ## Multiplayer
 
 - Works in multiplayer and has almost no effect on other players. Once per draw it does what you can also do by hand (switching the slinger to Slinger Burst). It does not change other players' hunters and sends nothing over the network itself.
-- There is no setting to limit it to solo play. If you do not want it in multiplayer, turn it off with a key set in `ToggleKey`, or set `Enabled` to `false`.
+- If you do not want it in multiplayer, turn it off in the `F5` menu or with a key set in `ToggleKey`.
 
 ## Works well with
 
@@ -55,7 +64,7 @@ If `BurstFlagOffset` or `DrawnFlagOffset` cannot be read as a number in its rang
 
 ## Uninstallation
 
-Close the game and delete the folder `nativePC\plugins\CSharp\SnsBurstFirst`.
+Close the game and delete the folder `nativePC\plugins\CSharp\SnsBurstFirst`. When you have removed all mods by LoneWolfYamamoto, you can delete the folder `ModMenuSettings` too.
 
 ## Disclaimer
 
@@ -95,8 +104,9 @@ Source: https://github.com/LoneWolfYamamoto/SnsBurstFirst
 
 ### 使い方
 
-- 導入するだけで動きます。初期状態ではキー操作はありません。
+- 導入するだけで動きます。初期状態ではキー操作は要りません。
 - オン/オフは `Enabled` で切り替えます。ゲームの途中で切り替えたいときは、`ToggleKey` にキーを設定します（主な設定を参照）。キーで切り替えたときは、いま抜刀している分は変わらず、次の抜刀から反映されます。
+- `F5` の設定メニュー：`ToggleKey` を決めなくても、ゲームの途中でオン/オフを切り替えられます。キーと同じく、次の抜刀から効きます。
 
 ### 主な設定
 
@@ -110,7 +120,7 @@ Source: https://github.com/LoneWolfYamamoto/SnsBurstFirst
 ### マルチプレイ
 
 - マルチプレイでも動きます。ほかのプレイヤーへの影響はほとんどありません。手でもできる強化撃ちへの切り替えを抜刀時に 1 回行うだけで、ほかのプレイヤーのハンターは変更せず、MOD が独自に通信することもありません。
-- ソロだけにする設定はありません。マルチプレイで使いたくないときは、`ToggleKey` にキーを設定して切るか、`Enabled` を `false` にしてください。
+- マルチプレイで使いたくないときは、`F5` のメニューか、`ToggleKey` に設定したキーでオフにしてください。
 
 ### おすすめの組み合わせ
 
@@ -133,9 +143,18 @@ Source: https://github.com/LoneWolfYamamoto/SnsBurstFirst
 - zip をゲームフォルダ（`MonsterHunterWorld.exe` のある場所）に展開し、`nativePC\plugins\CSharp\SnsBurstFirst\SnsBurstFirst.dll` の位置に置かれるようにします。
 - 設定ファイル `nativePC\plugins\CSharp\SnsBurstFirst\SnsBurstFirst.json` は初回起動時に作られます。編集はゲームを閉じてから行ってください。
 
+### 設定メニュー（F5）
+
+- ゲーム中に `F5` を押すと、設定メニューが開きます。この MOD に入っているので、ほかに導入するものはありません。
+- メニューには、導入している SharpPluginLoader の MOD がすべて並びます。LoneWolfYamamoto の MOD は、ほとんどがゲーム中にオン/オフと設定を変えられます。
+- この作者の MOD を複数入れていても、メニューは 1 つだけです。
+- 初めは英語で、画面の上で日本語に切り替えられます。各 MOD の設定画面も同じ言語になります。メニューのキー（`MenuKey`）、言語、変えた値は `nativePC\plugins\CSharp\ModMenuSettings\ModMenuSettings.json` に残ります。自分の設定画面を持つ MOD の設定は、その MOD の json に残ります。
+- メニューで変えた値は、MOD の設定ファイルを書き換えても、次の起動でまた使われます。変えるときはメニューで変え直すか、ゲームを閉じて `ModMenuSettings.json` を削除してください。
+
 ### 削除
 
 - ゲームを閉じて `nativePC\plugins\CSharp\SnsBurstFirst` フォルダを削除します。
+- この作者の MOD をすべて削除したら、`ModMenuSettings` フォルダも削除できます。
 
 ### 注意
 

@@ -58,7 +58,7 @@ namespace SnsBurstFirst
     {
         public string Name => "SnsBurstFirst";
         public string Author => "LoneWolfYamamoto";
-        private const string Ver = "1.0.2";
+        private const string Ver = "1.0.3";
         private const uint Build421810Timestamp = 0x66D13CB6;
         private const int MaxWriteFailures = 5;
         // Sword & Shield actions (action set 3): switching the slinger mode by hand shows 3:136 and 3:135.
@@ -139,8 +139,13 @@ namespace SnsBurstFirst
 
         public PluginData Initialize() => new PluginData();
 
+        public void OnImGuiFreeRender() => EmbeddedModMenu.EmbeddedMenu.Draw();
+
+        public void OnUnload() => EmbeddedModMenu.EmbeddedMenu.Detach();
+
         public void OnLoad()
         {
+            EmbeddedModMenu.EmbeddedMenu.Attach(this);
             try
             {
                 bool loaded = false;
@@ -257,6 +262,7 @@ namespace SnsBurstFirst
 
         public void OnUpdate(float deltaTime)
         {
+            EmbeddedModMenu.EmbeddedMenu.Update();
             try
             {
                 if (_config == null || !_buildOk) return;
